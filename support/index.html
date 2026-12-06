@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support · OnSquare</title>
+<meta name="description" content="Get help with OnSquare, the laser-accurate floor plan app for the trades.">
+<link rel="canonical" href="https://onsquare.app/support/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onsquare.app/support/">
+<meta property="og:title" content="Support · OnSquare">
+<meta property="og:description" content="Scan the room with LiDAR, lock every wall with a laser, and get areas, materials and a PDF report.">
+<meta name="theme-color" content="#EDF1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1311" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="OnSquare home"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-bg" x="1" y="1" width="26" height="26" rx="7"/><path class="logo-line" d="M8.5 7.5v12.5h12.5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle class="logo-dot" cx="18.5" cy="10" r="2.4"/></svg>OnSquare</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="/#how">How it works</a>
+      <a class="hide-sm" href="/#faq">FAQ</a>
+      <a class="hide-xs" href="/support/">Support</a>
+    </nav>
+    <a class="btn small primary" href="/#join">Join the waitlist</a>
+  </div>
+</header>
+<main class="page"><div class="wrap">
+<span class="eyebrow">Support</span>
+<h1>How can we help?</h1>
+<div class="prose">
+<p>Questions, problems or ideas: send us a message and we’ll reply by email. OnSquare is in development, so the app isn’t in the App Store or Google Play yet. Testers get it through TestFlight.</p>
+</div>
+<form class="contact" data-contact action="https://api.onsquare.app/contact" method="post">
+  <label class="hp" for="c-company">Company</label><input class="hp" id="c-company" name="company" tabindex="-1" autocomplete="off">
+  <label class="field" for="c-email">Your email<input id="c-email" name="email" type="email" required autocomplete="email"></label>
+  <label class="field" for="c-message">Message<textarea id="c-message" name="message" required minlength="5" maxlength="4000"></textarea></label>
+  <button class="btn primary" type="submit">Send message</button>
+  <p class="form-msg" data-msg role="status" aria-live="polite"></p>
+</form>
+<div class="prose">
+<h2>Common questions</h2>
+<p><b>Which phones does it work on?</b> Scanning needs an iPhone or iPad with LiDAR (iPhone 12 Pro or a newer Pro, or an iPad Pro). Measuring with a laser, and everything else, works on any iPhone or Android phone.</p>
+<p><b>The scan won’t start.</b> Check that OnSquare is allowed to use the camera in Settings, and that your iPhone or iPad has LiDAR. Good light helps, and so does moving slowly.</p>
+<p><b>My laser won’t connect.</b> Turn Bluetooth on, allow OnSquare to use Bluetooth in Settings, and wake the laser by pressing a button. You can always type a reading by hand.</p>
+<p><b>How do I delete my data?</b> Measurements are stored on your phone; deleting a job or the app removes them. To remove your email from the waitlist, send us a message from that address.</p>
+</div>
+</div></main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 OnSquare</span>
+    <nav aria-label="Footer"><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav>
+  </div>
+</footer>
+</body>
+</html>
