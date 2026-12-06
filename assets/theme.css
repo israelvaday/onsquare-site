@@ -1,0 +1,128 @@
+/* OnSquare site: the same dark precision-instrument look as the iPhone app (mobile/www/theme.css).
+   Loaded after site.css, so it changes colours, type and surfaces only; layout stays in site.css.
+   Mint is a finished measurement and the button to press, amber is the scan's estimate,
+   blue is for links and focus. Dark in light and dark mode alike, like the app. */
+
+/* :root twice so these win over site.css's :root and its dark-mode :root. */
+:root:root {
+  --bg: #05090B;
+  --bg-glow: rgba(66, 242, 172, 0.09);
+  --bar-bg: rgba(5, 9, 11, 0.8);
+  --surface: #0B1316;
+  --surface-2: #111B1F;
+  --ink: #E9F2F1;
+  --ink-2: #B3C3C3;
+  --muted: #7D8F91;
+  --line: #1A262A;
+  --line-2: #2A3A3F;
+  --grid: rgba(110, 235, 200, 0.05);
+  --grid-line: rgba(110, 235, 200, 0.09);
+  --plan-bg: #061114;
+  --plan-glow: rgba(66, 242, 172, 0.09);
+  --plan-floor: rgba(66, 242, 172, 0.05);
+  --pill-bg: #0A171B;
+  --accent: #42F2AC;
+  --accent-ink: #022016;
+  --accent-soft: rgba(66, 242, 172, 0.1);
+  --accent-line: rgba(66, 242, 172, 0.42);
+  --accent-glow: rgba(66, 242, 172, 0.38);
+  --scan: #FFB23F;
+  --scan-soft: rgba(255, 178, 63, 0.1);
+  --scan-line: rgba(255, 178, 63, 0.42);
+  --focus: #52C8FF;
+  --focus-soft: rgba(82, 200, 255, 0.1);
+  --danger: #FF7468;
+  --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.75);
+  --hi: rgba(255, 255, 255, 0.035);
+  /* site.css's own colour names, pointed at this palette */
+  --on-ink: var(--accent-ink);
+  --blue: var(--focus);
+  --blue-soft: var(--focus-soft);
+  --laser: var(--accent);
+  --laser-strong: var(--accent);
+  --laser-soft: var(--accent-soft);
+  --tape: var(--accent);
+  --tape-line: var(--accent);
+  --tape-soft: var(--accent-soft);
+  color-scheme: dark;
+}
+
+/* Page: a faint blueprint grid with a glow from the top, fixed behind everything. */
+html { background: var(--bg); }
+body { background: transparent; }
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(110% 60% at 72% -12%, var(--bg-glow), transparent 62%),
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px;
+  -webkit-mask-image: linear-gradient(#000, #000 35%, transparent 95%);
+  mask-image: linear-gradient(#000, #000 35%, transparent 95%);
+}
+::selection { background: rgba(66, 242, 172, 0.28); color: var(--ink); }
+::placeholder { color: var(--muted); opacity: 1; }
+a { text-decoration-color: var(--accent-line); }
+a:hover { text-decoration-color: var(--accent); }
+
+/* Header: a frosted strip with a hairline under it. */
+.site-header { background: var(--bar-bg); border-bottom-color: var(--line); }
+.brand .logo-bg { fill: #0F1B1F; stroke: var(--line-2); stroke-width: 1; }
+.brand .logo-line { stroke: var(--ink); }
+.brand .logo-dot { fill: var(--accent); }
+.nav a:hover, footer a:hover { color: var(--accent); }
+
+/* Small labels in mono with a glowing marker, as in the app. */
+.eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.16em; }
+.eyebrow::before { content: ""; width: 6px; height: 6px; flex: none; border-radius: 1.5px; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+.phone-card h3 { font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; }
+.prose b { color: var(--ink); }
+
+/* Buttons: mint is the one to press. */
+.btn { border-color: var(--line-2); background: var(--surface-2); transition: transform 0.08s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
+.btn:hover { border-color: var(--accent-line); }
+.btn:active { transform: scale(0.98); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 24px -10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.btn.primary:hover { box-shadow: 0 10px 30px -8px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.btn:disabled { opacity: 0.5; box-shadow: none; transform: none; }
+
+/* Forms */
+.waitlist input[type=email], .waitlist select, .field input, .field textarea, .field select { border-color: var(--line-2); background: var(--surface-2); transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.waitlist input[type=email]:focus, .waitlist select:focus, .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.form-msg.ok { color: var(--accent); }
+
+/* Panels: the dark surface with a faint top highlight, like the app's. */
+.plan-card, .steps li, .phone-card, .tool-card, .contact { background: linear-gradient(180deg, var(--hi), transparent 140px), var(--surface); border-color: var(--line); box-shadow: var(--shadow); }
+.plan-card { border-color: var(--line-2); box-shadow: var(--shadow), 0 40px 90px -50px rgba(66, 242, 172, 0.3); }
+.faq details { background: var(--surface); border-color: var(--line); transition: border-color 0.15s ease; }
+.faq details[open] { border-color: var(--accent-line); }
+.faq summary::after { color: var(--accent); }
+
+/* How it works: each step number is a badge like the app's wall letters. */
+.steps .n { width: 32px; height: 32px; display: grid; place-items: center; border: 1.5px solid var(--accent); border-radius: 9px; background: var(--accent-soft); color: var(--accent); box-shadow: 0 0 12px -3px var(--accent-glow); }
+
+/* Status chips: a glowing dot plus mono text. */
+.chip { border: 1px solid var(--line-2); padding: 4px 10px 4px 9px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--muted); background: transparent; }
+.chip::before { width: 6px; height: 6px; box-shadow: 0 0 6px currentColor; }
+.chip.laser, .chip.tape { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
+.chip.scan { background: var(--scan-soft); border-color: var(--scan-line); color: var(--scan); }
+
+/* Floor plan: a blueprint with viewfinder corners. Measured walls glow mint, scan walls are amber dashes. */
+.plan {
+  --c: var(--accent-line); border: 1px solid var(--line-2);
+  background:
+    linear-gradient(var(--c), var(--c)) left 10px top 10px / 12px 1.5px no-repeat, linear-gradient(var(--c), var(--c)) left 10px top 10px / 1.5px 12px no-repeat,
+    linear-gradient(var(--c), var(--c)) right 10px top 10px / 12px 1.5px no-repeat, linear-gradient(var(--c), var(--c)) right 10px top 10px / 1.5px 12px no-repeat,
+    linear-gradient(var(--c), var(--c)) left 10px bottom 10px / 12px 1.5px no-repeat, linear-gradient(var(--c), var(--c)) left 10px bottom 10px / 1.5px 12px no-repeat,
+    linear-gradient(var(--c), var(--c)) right 10px bottom 10px / 12px 1.5px no-repeat, linear-gradient(var(--c), var(--c)) right 10px bottom 10px / 1.5px 12px no-repeat,
+    radial-gradient(80% 70% at 50% 45%, var(--plan-glow), transparent 75%),
+    var(--plan-bg);
+}
+.plan .gridline { stroke: var(--grid-line); }
+.plan .floor { fill: var(--plan-floor); }
+.plan .wall.laser { filter: drop-shadow(0 0 3px var(--accent-glow)); }
+.plan .gap { stroke: var(--plan-bg); }
+.plan .win { stroke: var(--focus); }
+.plan .pill { fill: var(--pill-bg); stroke: var(--line-2); }
+.plan .area { font-weight: 750; font-stretch: 112%; stroke: var(--plan-bg); }
+.plan .area-sub { stroke: var(--plan-bg); }
+.plan .beam { filter: drop-shadow(0 0 4px var(--accent-glow)); }
