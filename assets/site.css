@@ -134,6 +134,14 @@ section.band .intro { color: var(--ink-2); margin-top: 14px; max-width: 40em; fo
 .field { display: grid; gap: 6px; font-size: 14px; font-weight: 500; color: var(--muted); }
 .field textarea { min-height: 150px; resize: vertical; }
 
+.phones { margin-top: 36px; display: grid; gap: 16px; }
+@media (min-width: 760px) { .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.phone-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: grid; gap: 8px; align-content: start; }
+.phone-card h3 { font-size: 15px; font-weight: 600; font-family: var(--font-body); color: var(--muted); letter-spacing: 0.02em; }
+.phone-card .big { font-family: var(--font-display); font-size: clamp(26px, 3vw, 34px); font-weight: 800; font-stretch: 108%; line-height: 1.1; color: var(--ink); }
+.phone-card p { color: var(--ink-2); font-size: 16px; }
+#phones .intro { margin-top: 22px; }
+
 footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-size: 14px; color: var(--muted); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
 footer nav { display: flex; gap: 18px; margin-left: auto; }
