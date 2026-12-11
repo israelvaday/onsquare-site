@@ -47,8 +47,9 @@
 </ul>
 <h2>In the OnSquare app</h2>
 <ul>
-<li><b>Measurements stay on your phone.</b> Jobs, rooms, floor plans and readings are stored on your device. They leave it only when you export or share a report yourself.</li>
-<li><b>Camera and LiDAR:</b> used only while you measure. The floor plan is made on your phone. Unless you turn off AI check in Settings, photos from a camera measure go through our server to Anthropic’s AI, which finds corners, doors, windows and furniture in them. Our server doesn’t keep them.</li>
+<li><b>Measurements stay on your phone.</b> Jobs, rooms, floor plans and readings are stored on your device. Apart from a room’s size, sent with the photos below, they leave it only when you share a report or a debug log yourself.</li>
+<li><b>Camera and LiDAR:</b> used only while you measure. The floor plan is made on your phone, and a LiDAR scan sends nothing off it.</li>
+<li><b>Photos and AI:</b> after you measure a room with the camera, a few photos of it go once through our server to Claude, Anthropic’s AI, with the room’s size and where its doors and windows are in the photos. Claude matches the room’s doors, windows, trim, floor and furniture to our 3D models. To stop this, turn off “Match rooms in 3D” in Settings. “AI help while measuring” is off unless you turn it on. Then photos of what you aim at also go to Claude while you measure. Our server doesn’t keep the photos.</li>
 <li><b>Bluetooth:</b> used only to connect to your laser measure and receive readings.</li>
 <li><b>No account needed</b> for the beta, and no ads or tracking.</li>
 </ul>
